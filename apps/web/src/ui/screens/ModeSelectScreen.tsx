@@ -3,21 +3,17 @@ import { useNavigate } from "react-router-dom";
 export function ModeSelectScreen() {
   const navigate = useNavigate();
 
-  const handleSelect = (mode: string) => {
-    navigate(`/matchmaking?mode=${mode}`);
-  };
-
   return (
     <div style={styles.root}>
       <h2 style={styles.title}>Chọn chế độ</h2>
       <div style={styles.grid}>
-        <button style={styles.card} onClick={() => handleSelect("ranked")}>
-          <span style={styles.cardTitle}>Xếp hạng</span>
-          <span style={styles.cardDesc}>Thi đấu ELO, leo bảng</span>
+        <button style={styles.card} onClick={() => navigate("/match")}>
+          <span style={styles.cardTitle}>Chơi vs AI</span>
+          <span style={styles.cardDesc}>Luyện tập với máy, chọn độ khó</span>
         </button>
-        <button style={styles.card} onClick={() => handleSelect("casual")}>
-          <span style={styles.cardTitle}>Casual</span>
-          <span style={styles.cardDesc}>Chơi vui, không mất điểm</span>
+        <button style={styles.card} onClick={() => navigate("/multiplayer")}>
+          <span style={styles.cardTitle}>Multiplayer</span>
+          <span style={styles.cardDesc}>Đấu với người chơi thực</span>
         </button>
       </div>
     </div>

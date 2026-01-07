@@ -4,7 +4,8 @@ import { ModeSelectScreen } from "../ui/screens/ModeSelectScreen";
 import { ProfileScreen } from "../ui/screens/ProfileScreen";
 import { LeaderboardScreen } from "../ui/screens/LeaderboardScreen";
 import { MatchmakingScreen } from "../ui/screens/MatchmakingScreen";
-import { InMatchScreen } from "../ui/game/InMatchScreen";
+import { WasmInMatchScreen } from "../ui/game/WasmInMatchScreen";
+import { MultiplayerScreen } from "../ui/game/MultiplayerScreen";
 
 export const router = createBrowserRouter([
   { path: "/", element: <LandingScreen /> },
@@ -12,6 +13,6 @@ export const router = createBrowserRouter([
   { path: "/profile", element: <ProfileScreen /> },
   { path: "/leaderboard", element: <LeaderboardScreen /> },
   { path: "/matchmaking", element: <MatchmakingScreen /> },
-  { path: "/match", element: <InMatchScreen /> },
-  { path: "/match/:matchId", element: <InMatchScreen /> },
+  { path: "/match", element: <WasmInMatchScreen /> },
+  { path: "/multiplayer", element: <MultiplayerScreen /> },
 ]);
