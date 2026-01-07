@@ -1,0 +1,13 @@
+.arena-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arena-canvas {
+  border-radius: 40px;
+  box-shadow:
+    0 0 30px rgba(0, 229, 255, 0.3),
+    0 0 60px rgba(0, 229, 255, 0.15),
+    0 10px 40px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,56 @@
+/* Neon Theme Tokens */
+[data-theme="neon"] {
+  /* Primitive colors */
+  --color-black: #000000;
+  --color-dark-purple: #0A0616;
+  --color-deep-purple: #120A1F;
+  --color-cyan: #00E5FF;
+  --color-magenta: #FF4DFF;
+  --color-white: #FFFFFF;
+  --color-off-white: #EDE7FF;
+
+  /* Background */
+  --bg-primary: linear-gradient(180deg, #0A0616 0%, #120A1F 50%, #0A0616 100%);
+
+  /* Stroke/Border */
+  --stroke-primary: rgba(0, 229, 255, 0.3);
+  --stroke-muted: rgba(255, 255, 255, 0.1);
+
+  /* Accent colors */
+  --accent-cyan: #00E5FF;
+  --accent-magenta: #FF4DFF;
+
+  /* Text */
+  --text-primary: #EDE7FF;
+  --text-muted: rgba(237, 231, 255, 0.6);
+
+  /* Glow effects */
+  --glow-cyan: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+  --glow-magenta: 0 0 10px rgba(255, 77, 255, 0.5), 0 0 20px rgba(255, 77, 255, 0.3);
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 24px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  /* Font sizes */
+  --font-xs: 10px;
+  --font-sm: 12px;
+  --font-md: 14px;
+  --font-lg: 16px;
+
+  /* Arena-specific tokens (tune these to match reference) */
+  --arena-radius: 24px;
+  --arena-border-width: 3px;
+  --arena-border-color: rgba(0, 229, 255, 0.6);
+  --arena-glow-color: rgba(0, 229, 255, 0.3);
+  --arena-bg: #120A1F;
+}

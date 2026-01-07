@@ -1,0 +1,123 @@
+.top-match-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--safe-top) var(--safe-left);
+  gap: var(--space-sm);
+  position: relative;
+  z-index: 10;
+}
+
+.player-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.player-left {
+  justify-content: flex-start;
+}
+
+.player-right {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--stroke-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  box-shadow: var(--glow-cyan);
+  flex-shrink: 0;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.player-name {
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shield-bar {
+  width: 80px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.shield-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  box-shadow: var(--glow-cyan);
+}
+
+.shield-label {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  font-size: 9px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.center-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.score-display {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.timer-ring {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.timer-label {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.timer-value {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--accent-cyan);
+  line-height: 1.2;
+}

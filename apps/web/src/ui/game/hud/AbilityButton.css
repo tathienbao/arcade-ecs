@@ -1,0 +1,39 @@
+.ability-button {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-round);
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--accent-cyan);
+  color: var(--text-primary);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: var(--glow-cyan);
+}
+
+.ability-button--magenta {
+  border-color: var(--accent-magenta);
+  box-shadow: var(--glow-magenta);
+}
+
+.ability-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: var(--glow-cyan-strong);
+}
+
+.ability-button--magenta:hover:not(:disabled) {
+  box-shadow: var(--glow-magenta-strong);
+}
+
+.ability-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.ability-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
