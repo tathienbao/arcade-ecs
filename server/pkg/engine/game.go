@@ -165,14 +165,22 @@ func (g *Game) IsAITurn() bool {
 }
 
 func (g *Game) checkGoals() *GameEvent {
+	// Goal opening bounds (centered, width 0.55)
+	goalLeft := (ArenaWidth - 0.55) / 2  // 0.225
+	goalRight := (ArenaWidth + 0.55) / 2 // 0.775
+
 	for i := range g.Orbs {
 		orb := &g.Orbs[i]
 		if !orb.IsCore {
 			continue
 		}
 
-		// Top goal zone (y < 0.08)
-		if orb.Y < 0.08 {
+		// Check if ball is within goal opening horizontally
+		inGoalOpening := orb.X >= goalLeft && orb.X <= goalRight
+
+		// Top goal (Y=0) - ENTIRE ball must cross the goal line
+		// Soccer rule: ball is fully over the line when Y + radius < 0
+		if inGoalOpening && orb.Y+orb.Radius < 0 {
 			g.initOrbs()
 			g.Phase = PhaseAim
 
@@ -197,8 +205,9 @@ func (g *Game) checkGoals() *GameEvent {
 			}
 		}
 
-		// Bottom goal zone (y > 0.92)
-		if orb.Y > 0.92 {
+		// Bottom goal (Y=1) - ENTIRE ball must cross the goal line
+		// Soccer rule: ball is fully over the line when Y - radius > 1
+		if inGoalOpening && orb.Y-orb.Radius > 1 {
 			g.initOrbs()
 			g.Phase = PhaseAim
 

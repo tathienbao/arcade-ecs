@@ -71,7 +71,7 @@ export function useWasmGame(initialDifficulty: AIDifficulty = "medium") {
       const dy = endPos.y - startPos.y;
 
       // Apply power multiplier
-      const power = 3;
+      const power = 2.0; // Match backend MaxVelocity
       const vx = -dx * power;
       const vy = -dy * power;
 

@@ -73,8 +73,9 @@ func CalculateAIShot(orbs []Orb, aiSide string, config AIConfig) (vx, vy float64
 		dx, dy = adjustForDefense(orbs, aiCore, aiSide, dx, dy, config)
 	}
 
-	// Apply power (higher accuracy = more consistent power)
-	basePower := 0.8 + rand.Float64()*0.4 // 0.8-1.2
+	// Apply power (scaled to match player's drag-based shooting)
+	// Player typically drags 0.3-0.7 screen units with power multiplier of 2.0
+	basePower := 0.6 + rand.Float64()*0.8 // 0.6-1.4 to match player range
 	power := basePower * (0.5 + config.Accuracy*0.5)
 
 	// Add inaccuracy based on difficulty
@@ -82,11 +83,11 @@ func CalculateAIShot(orbs []Orb, aiSide string, config AIConfig) (vx, vy float64
 	dx += (rand.Float64() - 0.5) * inaccuracy
 	dy += (rand.Float64() - 0.5) * inaccuracy
 
-	// Normalize again and apply power
+	// Normalize again and apply power (without MaxVelocity multiplier)
 	dist = math.Sqrt(dx*dx + dy*dy)
 	if dist > 0 {
-		vx = (dx / dist) * power * MaxVelocity
-		vy = (dy / dist) * power * MaxVelocity
+		vx = (dx / dist) * power
+		vy = (dy / dist) * power
 	}
 
 	return ClampVelocity(vx, vy)

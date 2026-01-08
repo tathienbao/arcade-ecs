@@ -98,8 +98,8 @@ export const CONFIG = {
 
   // Shooting
   MAX_DRAG: 0.20,
-  MIN_SPEED: 0.6,
-  MAX_SPEED: 2.4,
+  MIN_SPEED: 0.4,
+  MAX_SPEED: 2.0, // Match backend MaxVelocity
   SELECT_RADIUS: 0.06,
 
   // Goal zones

@@ -253,8 +253,16 @@ func (m *Match) checkGoals() {
 			continue
 		}
 
-		// Top goal zone (y < 0.05)
-		if orb.Owner == "bottom" && orb.Y < 0.08 {
+		// Goal opening bounds (centered, width 0.55)
+		goalLeft := (ArenaWidth - 0.55) / 2  // 0.225
+		goalRight := (ArenaWidth + 0.55) / 2 // 0.775
+
+		// Check if ball is within goal opening horizontally
+		inGoalOpening := orb.X >= goalLeft && orb.X <= goalRight
+
+		// Top goal (Y=0) - ENTIRE ball must cross the goal line
+		// Soccer rule: ball is fully over the line when Y + radius < 0
+		if orb.Owner == "bottom" && inGoalOpening && orb.Y+orb.Radius < 0 {
 			m.Score.Bottom++
 			m.resetOrbs()
 			if m.Score.Bottom >= WinScore {
@@ -263,8 +271,9 @@ func (m *Match) checkGoals() {
 			return
 		}
 
-		// Bottom goal zone (y > 0.95)
-		if orb.Owner == "top" && orb.Y > 0.92 {
+		// Bottom goal (Y=1) - ENTIRE ball must cross the goal line
+		// Soccer rule: ball is fully over the line when Y - radius > 1
+		if orb.Owner == "top" && inGoalOpening && orb.Y-orb.Radius > 1 {
 			m.Score.Top++
 			m.resetOrbs()
 			if m.Score.Top >= WinScore {

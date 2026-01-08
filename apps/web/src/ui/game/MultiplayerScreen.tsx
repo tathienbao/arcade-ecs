@@ -158,7 +158,8 @@ export function MultiplayerScreen() {
     const dy = dragEnd.y - dragStart.y;
 
     // Apply velocity (opposite direction of drag)
-    const power = 3;
+    // Power set to match backend MaxVelocity (2.0)
+    const power = 2.0;
     shoot(-dx * power, -dy * power);
 
     setIsDragging(false);

@@ -106,7 +106,7 @@ export function WasmArenaCanvas({ gameState, onShoot, canShoot }: WasmArenaCanva
 
     if (dist > 0.02) {
       // Minimum drag distance
-      const power = 3;
+      const power = 2.0; // Match backend MaxVelocity
       onShoot(-dx * power, -dy * power);
     }
 
