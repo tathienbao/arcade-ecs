@@ -14,6 +14,7 @@ server/tmp/
 # AI/Development notes (never commit)
 claude.md
 .claude.md
+CLAUDE.md
 *.ai-generated
 .cursor/
 .aider*
